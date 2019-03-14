@@ -23,9 +23,8 @@ You will need to set up a few things in the environment. Or, if you don't want t
 
 CID_DEVTREE - This is the top of the development tree. Because there may be others that are based on CIDLib and part of the same build environment, you should do some sort of setup like this:
 
-`C:\Whatever\MyWork\CIDRepos'
-
-'C:\Whatever\MyWork\CIDRepos\CID_Dev`
+`C:\Whatever\MyWork\CIDRepos
+C:\Whatever\MyWork\CIDRepos\CID_Dev'
 
 Point this variable at the CIDRepos directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CIDLib subdirectory. Any other related repos will do the same for their own sub-directories.
 
