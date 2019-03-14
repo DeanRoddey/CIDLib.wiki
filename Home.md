@@ -30,13 +30,13 @@ Point this variable at the CIDRepos directory, and put the CIDLib code into the 
 
 The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces.
 
-`CID_PLATSDKVER=10.0.17763.0`
-`CID_QTSDK=C:\Program Files (x86)\QuickTime SDK`
-`CID_SPEECHPLATDIR=C:\Program Files (x86)\Microsoft SDKs\Speech\v11.0`
-`CID_VSTOOLSVER=14.16.27023`
-`CID_VSTUDIOPATH=C:\Program Files (x86)\Microsoft Visual Studio\2017`
-`CID_WMFSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMFSDK\WMFSDK9`
-`CID_WMPSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMPSDK\WMPSDK10`
+* CID_PLATSDKVER=10.0.17763.0
+* CID_QTSDK=C:\Program Files (x86)\QuickTime SDK
+* CID_SPEECHPLATDIR=C:\Program Files (x86)\Microsoft SDKs\Speech\v11.0
+* CID_VSTOOLSVER=14.16.27023
+* CID_VSTUDIOPATH=C:\Program Files (x86)\Microsoft Visual Studio\2017
+* CID_WMFSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMFSDK\WMFSDK9
+* CID_WMPSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMPSDK\WMPSDK10
 
 
 # Invoking the Setup
