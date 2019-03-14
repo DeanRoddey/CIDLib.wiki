@@ -80,7 +80,7 @@ That should build the build tool. If that succeeds, then probably the basic Visu
 
 CIDBuild
 
-And get the usage output from the CIDLib build too if it got built correctly.
+And get the usage output from the build tool if it got built correctly.
 
 
 # A Bootstrap Build
@@ -114,26 +114,26 @@ The CIDBuild tool does header dependency analysis. All sytems headers use <> bra
 
 If you change headers you need to update the dependency file. You can do that like this:
 
-CIDBuild /action=makedeps
+`CIDBuild /action=makedeps`
 
 If you don't give a target project, it does them all. If you want to do a specific facility project do:
 
-CIDBuild /action=makedeps /Target=CIDLib
+`CIDBuild /action=makedeps /Target=CIDLib`
 
 or whatever the target project is. If you know you don't need to recurse into other projects it depends on, use the /NR flag:
 
-CIDBuild /action=makedeps /Target=CIDLib /NR
+`CIDBuild /action=makedeps /Target=CIDLib /NR`
 
 
 # Building Projects
 
 If you don't give an action then a build is assumed, so:
 
-CIDBuild /Target=CIDIDL
+`CIDBuild /Target=CIDIDL`
 
 will build the CIDDL project and any underlying projects. If you know you don't need to recurse (only change changed stuff at this level) you can use /NR.
 
-CIDBuild /Target=CIDIDL /NR
+`CIDBuild /Target=CIDIDL /NR`
 
 If none of the underlying stuff had changed, then they wouldn't actually rebuild anyway, but you avoid the need for the compiler to have to figure that out himself.
 
