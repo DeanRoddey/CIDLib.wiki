@@ -47,10 +47,10 @@ Once those are in place you should add a general command line shortcut to your d
 
 This will invoke Cmd.Exe to run a command window. /k will make it stay open after the command file is run. It uses CID_DEVTREE above to find and invoke the CIDLib environment setup file. It passes the following values:
 
-Build Mode - This will be Dev or Prod for develop or production builds.
-Target Platform - Currently the only one is Windows 7 in Win32 mode, which is WIN32_WIN7
-Target Drive - The drive (with colon) that the CIDLib code is on. It's sort of redundant but it's annoying to parse stuff out in the Windows batch language, so it's easier to just provide it than to try to get it out of a passed path
-CID_Dev directory path - This is the path (minus drive and colon) to your CID_Dev directory. In my system 5.x is the equivalent of CIDRepos above, and CID_Dev is where I have the CIDLib code.
+* Build Mode - This will be Dev or Prod for develop or production builds.
+* Target Platform - Currently the only one is Windows 7 in Win32 mode, which is WIN32_WIN7
+* Target Drive - The drive (with colon) that the CIDLib code is on. It's sort of redundant but it's annoying to parse stuff out in the Windows batch language, so it's easier to just provide it than to try to get it out of a passed path
+* CID_Dev directory path - This is the path (minus drive and colon) to your CID_Dev directory. In my system 5.x is the equivalent of CIDRepos above, and CID_Dev is where I have the CIDLib code.
 
 That's it for the environmental setup. You can set up two of these guys, and give one the name CIDLib Debug and one CIDLib Production or whatever, and set the first parameter to Dev for one and Prod for the the other. 
 
