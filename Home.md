@@ -23,27 +23,27 @@ You will need to set up a few things in the environment. Or, if you don't want t
 
 CID_DEVTREE - This is the top of the development tree. Because there may be others that are based on CIDLib and part of the same build environment, you should do some sort of setup like this:
 
-C:\Whatever\MyWork\CIDRepos
-C:\Whatever\MyWork\CIDRepos\CID_Dev
+`C:\Whatever\MyWork\CIDRepos`
+`C:\Whatever\MyWork\CIDRepos\CID_Dev`
 
 Point this variable at the CIDRepos directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CIDLib subdirectory. Any other related repos will do the same for their own sub-directories.
 
 The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces.
 
-CID_PLATSDKVER=10.0.17763.0
-CID_QTSDK=C:\Program Files (x86)\QuickTime SDK
-CID_SPEECHPLATDIR=C:\Program Files (x86)\Microsoft SDKs\Speech\v11.0
-CID_VSTOOLSVER=14.16.27023
-CID_VSTUDIOPATH=C:\Program Files (x86)\Microsoft Visual Studio\2017
-CID_WMFSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMFSDK\WMFSDK9
-CID_WMPSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMPSDK\WMPSDK10
+`CID_PLATSDKVER=10.0.17763.0`
+`CID_QTSDK=C:\Program Files (x86)\QuickTime SDK`
+`CID_SPEECHPLATDIR=C:\Program Files (x86)\Microsoft SDKs\Speech\v11.0`
+`CID_VSTOOLSVER=14.16.27023`
+`CID_VSTUDIOPATH=C:\Program Files (x86)\Microsoft Visual Studio\2017`
+`CID_WMFSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMFSDK\WMFSDK9`
+`CID_WMPSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMPSDK\WMPSDK10`
 
 
 # Invoking the Setup
 
 Once those are in place you should add a general command line shortcut to your desktop somewhere. It will invoke the setup file which will set up everything you need into a command line windows. You should set up the Target: value (the command line to invoke) to be something like:
 
-%SystemRoot%\System32\Cmd.exe /k %CID_DEVTREE%\CID_Dev\Source\Cmd\Win32\SetCIDEnv.Cmd Dev WIN32_WIN7 D: \CQSL\Develop\DevRoot\5.x\CID_Dev
+`%SystemRoot%\System32\Cmd.exe /k %CID_DEVTREE%\CID_Dev\Source\Cmd\Win32\SetCIDEnv.Cmd Dev WIN32_WIN7 D: \CQSL\Develop\DevRoot\5.x\CID_Dev`
 
 This will invoke Cmd.Exe to run a command window. /k will make it stay open after the command file is run. It uses CID_DEVTREE above to find and invoke the CIDLib environment setup file. It passes the following values:
 
