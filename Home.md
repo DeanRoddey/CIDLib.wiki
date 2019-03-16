@@ -90,7 +90,7 @@ Once you have the build tool built, then you need to do a bootstrap build. There
 
 You can do that with this command:
 
-cidbuild /bootstrap
+cidbuild /action=bootstrap
 
 You should see it building CIDKernel, CIDLib, CIDXML and a few others that the IDL compiler needs. Then it will invoke the IDL compiler, then it will start building everything else.
 
