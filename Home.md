@@ -10,12 +10,13 @@ The following need to be installed. As a rule, probably generally a good one, do
 
 1. Windows 7 or above
 2. Visual Studio 2017. It's very unlikely it will work with 2019 (the environment setup stuff I mean) because they swizzle things around crazily every time. VS versions are easily installed side by side so it should not be an issue to install 2017 even if you are already using 2019.
-3. The Microsoft Speech Platform SDK 11. This is still, AFAIK, not part of the platform SDK that gets installed with VS 2017. Hopefully it will become so in 2019 to get rid of another moving part.
-4. The Windows Media Format SDK (still not in the regular platform SDK, right?)
-5. The Windows Media Player SDK (still not in the regular platform SDK, right?)
-6. The Quick Time SDK (only really used in CQC so far, the iTunes COM interfaces are in the .\Depends\SDKs directory, this is the actual SDK/engine.) 
-7. LibVLC. Here again, currently really only used in CQC so far, and the headers/libraries are in the .\Depends\SDKs directory, this is the actual VLC player and DLLs. 
-8. Scintilla but everything needed is in the .\Depends\SDKs directory, so nothing to do here.
+3. Windows Platform SDK 10
+4. The Microsoft Speech Platform SDK 11. This is still, AFAIK, not part of the platform SDK that gets installed with VS 2017. Hopefully it will become so in 2019 to get rid of another moving part.
+5. The Windows Media Format SDK (still not in the regular platform SDK, right?)
+6. The Windows Media Player SDK (still not in the regular platform SDK, right?)
+7. The Quick Time SDK (only really used in CQC so far, the iTunes COM interfaces are in the .\Depends\SDKs directory, this is the actual SDK/engine.) 
+8. LibVLC. Here again, currently really only used in CQC so far, and the headers/libraries are in the .\Depends\SDKs directory, this is the actual VLC player and DLLs. 
+9. Scintilla but everything needed is in the .\Depends\SDKs directory, so nothing to do here.
 
 # Environment
 
