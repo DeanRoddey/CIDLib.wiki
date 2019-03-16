@@ -27,7 +27,7 @@ CID_DEVTREE - This is the top of the development tree. Because there may be othe
 * C:\Whatever\MyWork\CIDRepos
 * C:\Whatever\MyWork\CIDRepos\CID_Dev
 
-Point this variable at the CIDRepos directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CIDLib subdirectory. Any other related repos will do the same for their own sub-directories.
+Point this variable at the CIDRepos directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CID_Dev subdirectory. Any other related repos will do the same for their own sub-directories.
 
 The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces.
 
