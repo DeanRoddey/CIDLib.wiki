@@ -132,11 +132,14 @@ If you don't give an action then a build is assumed, so:
 
 `CIDBuild /Target=CIDIDL`
 
-will build the CIDDL project and any underlying projects. If you know you don't need to recurse (only change changed stuff at this level) you can use /NR.
+will build the CIDDL project and any underlying projects. If you know you don't need to recurse (you only changed stuff at this level) you can use /NR.
 
 `CIDBuild /Target=CIDIDL /NR`
 
-If none of the underlying stuff had changed, then they wouldn't actually rebuild anyway, but you avoid the need for the compiler to have to figure that out himself.
+If none of the underlying stuff had changed, then they wouldn't actually rebuild anyway, but you avoid the need for the compiler to have to figure that out himself. And of course, if you are working on a library facility, and changed any publicly visible files, you need to build anything that uses it. So just do:
 
+'CIDBuild'
+
+To rebuild anything that needs rebuilding based on dependencies. It would be nice to have a command to just rebuild things that depend on a specific library facility. I'll put that on the list.
 
 I'll leave it there for this document. This is enough to sort of bootstrap the process. The rest of the docs will be in the actual repo and built to HTML using a tool you'll build above (that is not done yet, just saying that is how it will work.) So I want to keep this part as basic as is reasonable.
