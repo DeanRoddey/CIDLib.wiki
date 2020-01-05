@@ -22,7 +22,7 @@ As a rule, probably generally a good one, don't let any of these guys set actual
 8. LibVLC. Here again, currently really only used in CQC so far, and the headers/libraries are in the .\Depends\SDKs directory, this is the actual VLC player and DLLs. 
 9. Scintilla but everything needed is in the .\Depends\SDKs directory, so nothing to do here.
 
-# Environment
+### Environment
 
 You will need to set up a few things in the environment. Or, if you don't want to do that, then below where we invoke the environment command file, put your own file first, set these up, then call the the actual one. It opens a command window which will inherit the variables you set in your initial file before you invoke the real one.
 
