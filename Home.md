@@ -15,7 +15,7 @@ As a rule, probably generally a good one, don't let any of these guys set actual
 1. Windows 7 or above
 2. Visual Studio 2019.
 3. Windows Platform SDK 10
-4. The Microsoft Speech Platform SDK 11. This is still, AFAIK, not part of the platform SDK that gets installed with VS 2017. Hopefully it will become so in 2019 to get rid of another moving part.
+4. The Microsoft Speech Platform SDK 11. This is still, AFAIK, not part of the platform SDK that gets installed with VS.
 5. The Windows Media Format SDK (still not in the regular platform SDK, right?)
 6. The Windows Media Player SDK (still not in the regular platform SDK, right?)
 7. The Quick Time SDK (only really used in CQC so far, the iTunes COM interfaces are in the .\Depends\SDKs directory, this is the actual SDK/engine.) 
@@ -24,14 +24,18 @@ As a rule, probably generally a good one, don't let any of these guys set actual
 
 ### Environment
 
-You will need to set up a few things in the environment. Or, if you don't want to do that, then below where we invoke the environment command file, put your own file first, set these up, then call the the actual one. It opens a command window which will inherit the variables you set in your initial file before you invoke the real one.
+You will need to set up a few things in the environment. Or, if you don't want to do that, then below where we invoke the environment command file, put your own file first, set these up, then call the the actual one. The command file opens a command window which will inherit the variables either from the environment or from your own command file being run first.
 
 CID_DEVTREE - This is the top of the development tree. Because there may be others that are based on CIDLib and part of the same build environment, you should do some sort of setup like this:
 
-* C:\Whatever\MyWork\CIDRepos
-* C:\Whatever\MyWork\CIDRepos\CID_Dev
+* C:\Whatever\MyWork\CQSL
+* C:\Whatever\MyWork\CQSL\CID_Dev
 
-Point this variable at the CIDRepos directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CID_Dev sub-directory. Any other related repos will do the same for their own sub-directories.
+Point this variable at the CQSL directory, and put the CIDLib code into the CID_Dev directory. The environmental setup file will add the CID_Dev sub-directory. Any other related repos will do the same for their own sub-directories, such as CQC, which you would put in:
+
+* C:\Whatever\MyWork\CQSL\CQC_Dev
+
+and so forth. The CQC setup command file will add that CQC_Dev directory. Because the setup files just add their own specific repository directory to usually global CID_DEVTREE value, they generally need to be sibling directories.
 
 The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces. 
 
@@ -57,14 +61,16 @@ Once those are in place you should add a general command line shortcut to your d
 
 You should set up the Target: value (the command line to invoke) to be something like:
 
-`%SystemRoot%\System32\Cmd.exe /k %CID_DEVTREE%\CID_Dev\Source\Cmd\Win32\SetCIDEnv.Cmd Dev WIN32_WIN7 D: \CQSL\Develop\DevRoot\5.x\CID_Dev`
+`%SystemRoot%\System32\Cmd.exe /k %CID_DEVTREE%\CID_Dev\Source\Cmd\Win32\SetCIDEnv.Cmd Dev WIN32_WIN7 D: \Whatever\MyWork\CQSL\CID_Dev`
 
-This will invoke Cmd.Exe to run a command window. /k will make it stay open after the command file is run. It uses CID_DEVTREE above to find and invoke the CIDLib environment setup file. It passes the following values:
+This will invoke Cmd.Exe to run a command window. /k will make it stay open after the command file is run. It uses CID_DEVTREE above to find and invoke the CIDLib environment setup file.
+
+The above command passes the following values to the setup file:
 
 * Build Mode - This will be Dev or Prod for develop or production builds.
 * Target Platform - Currently the only one is Windows 7 in Win32 mode, which is WIN32_WIN7
 * Target Drive - The drive (with colon) that the CIDLib code is on. It's sort of redundant but it's annoying to parse stuff out in the Windows batch language, so it's easier to just provide it than to try to get it out of a passed path
-* CID_Dev directory path - This is the path (minus drive and colon) to your CID_Dev directory. In my system 5.x is the equivalent of CIDRepos above, and CID_Dev is where I have the CIDLib code.
+* CID_Dev directory path - This is the path (minus drive and colon) to your CID_Dev directory. You might think you could use CID_DEVTREE here as well, but it includes the drive, so that won't work. That's something that would be worth fixing at some point.
 
 That's it for the environmental setup. You can set up two of these guys, and give one the name CIDLib Debug and one CIDLib Production or whatever, and set the first parameter to Dev for one and Prod for the the other. 
 
@@ -97,7 +103,7 @@ And get the usage output from the build tool if it got built correctly.
 
 # A Bootstrap Build
 
-Once you have the build tool built, then you need to do a bootstrap build. There are some bootstrapping issues invoked when you are building from an empty output directory. Because CIDLib uses its IDL compiler in a lot of places, that has to get built first, then the IDL compiler gets invoked for the whole code tree to generate all of the IDL output files, then a full build needs to be done.
+Once you have the build tool built, then you need to do a bootstrap build. There are some bootstrapping issues invoked when you are building  CIDLib itself from an empty output directory. Because CIDLib uses its IDL compiler in a lot of places, that has to get built first, then the IDL compiler gets invoked for the whole code tree to generate all of the IDL output files, then a full build needs to be done.
 
 You can do that with this command:
 
@@ -105,7 +111,7 @@ CIDBuild /action=bootstrap
 
 You should see it building CIDKernel, CIDLib, CIDXML and a few others that the IDL compiler needs. Then it will invoke the IDL compiler, then it will start building everything else.
 
-If that completes successfully, then you have a working CIDLib build. Again, if not, post the errors and we can explore what's wrong.
+If that completes successfully, then you have a working CIDLib build. Again, if not, post the errors and we can explore what's wrong. Once the bootstrap build is done, you don't have to invoke it again unless you trash the output directory and need to build from scratch again, or we move to a new version (each version has its own output sub-directory so that multiples can co-exist.)
 
 On Linux we aren't that far along. For now we are still working on CIDKernel so you need to just build it directly, or you can build the low level test that is currently being used to bang out the CIDKernel implementation:
 
@@ -116,7 +122,7 @@ CIDBuild /target=CIDKernel    (or CIDBuild /target=TestKernel to build the test)
 
 Everything is pushed to the output directory. Under there you should see a directory that is the current working version. Under there will be DevResult and ProdResult directories (at least for the Dev/Prod modes you have built for) that have all of the output. 
 
-For each facility (DLL/Exe) there will be a [name].Out directory where the object files and other bits go. The executable and library files and related compiler housekeeping files are in the Dev/ProdResult directories. There will be Includes and PrivIncludes directories where the headers are copied. The debugger will see these headers. 
+For each facility (DLL/Exe) there will be a [name].Out directory where the object files and other bits go. The executable and library files and related compiler housekeeping files are in the DevResult/ProdResult directories. There will be Includes and PrivIncludes directories where the headers are copied. The debugger will see these headers. 
 
 The output directories are in the path so you can run any of the built programs of course.
 
