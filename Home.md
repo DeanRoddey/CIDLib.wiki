@@ -37,12 +37,12 @@ Point this variable at the CQSL directory, and put the CIDLib code into the CID_
 
 and so forth. The CQC setup command file will add that CQC_Dev directory. Because the setup files just add their own specific repository directory to usually global CID_DEVTREE value, they generally need to be sibling directories.
 
-The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces. 
+The rest are to let the build environment setup files get the INCLUDE, LIB, and other paths set. These are listed below, with examples from my own system, which is currently on Visual Studio 16.8.4. They should be fairly self-explanatory. The two VER ones are the specific versions of the platform SDK and Visual Studio tools you have installed, since those versions are in the paths to the various bits and pieces. 
 
 * CID_PLATSDKVER=10.0.18362.0
 * CID_QTSDK=C:\Program Files (x86)\QuickTime SDK
 * CID_SPEECHPLATDIR=C:\Program Files (x86)\Microsoft SDKs\Speech\v11.0
-* CID_VSTOOLSVER=14.24.28314
+* CID_VSTOOLSVER=14.28.29333
 * CID_VSTUDIOPATH=C:\Program Files (x86)\Microsoft Visual Studio\2019\Community
 * CID_WMFSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMFSDK\WMFSDK9
 * CID_WMPSDKDIR=C:\Program Files (x86)\Microsoft SDKs\WMPSDK\WMPSDK10
